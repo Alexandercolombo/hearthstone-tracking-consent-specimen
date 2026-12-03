@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Slide 1 — GTM Consent Mode v2, GA4/CAPI &amp; CWV Teardown Cover (1600x1200)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1600px;
+      height: 1200px;
+      overflow: hidden;
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      width: 1600px;
+      height: 1200px;
+      padding: 68px 72px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: #F8FAFC;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 22px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+    }
+    .eyebrow-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #047857;
+    }
+    .pill-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .pill {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .pill-warn {
+      background: #FFFBEB;
+      color: #B45309;
+      border: 1.5px solid #FDE68A;
+    }
+    .pill-pass {
+      background: #ECFDF5;
+      color: #047857;
+      border: 1.5px solid #A7F3D0;
+    }
+
+    .hero {
+      margin-top: 28px;
+    }
+    h1 {
+      font-size: 56px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0F172A;
+      max-width: 1320px;
+      margin-bottom: 18px;
+    }
+    .subtitle {
+      font-size: 22px;
+      line-height: 1.48;
+      color: #334155;
+      max-width: 1280px;
+      font-weight: 400;
+    }
+    .subtitle strong {
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 740px 676px;
+      gap: 40px;
+      margin-top: 32px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-label {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748B;
+    }
+    .kpi-val {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin: 10px 0 8px;
+    }
+    .val-pass { color: #047857; }
+    .val-accent { color: #1D4ED8; }
+    .val-slate { color: #0F172A; }
+    .kpi-desc {
+      font-size: 16px;
+      line-height: 1.45;
+      color: #475569;
+    }
+
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .panel {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .panel-head {
+      background: #F1F5F9;
+      border-bottom: 1.5px solid #E2E8F0;
+      padding: 13px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .arch-body {
+      padding: 20px 22px;
+    }
+    .term-body {
+      padding: 18px 22px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #0F172A;
+      background: #FFFFFF;
+    }
+    .t-pass { color: #047857; font-weight: 700; }
+    .t-dim { color: #64748B; }
+    .t-bold { font-weight: 700; color: #0F172A; }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 2px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .author {
+      font-size: 18px;
+      color: #334155;
+    }
+    .author strong {
+      color: #0F172A;
+      font-weight: 700;
+    }
+    .tags {
+      display: flex;
+      gap: 10px;
+    }
+    .tag {
+      padding: 7px 14px;
+      border-radius: 7px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0F172A;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top-bar">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Portfolio Specimen #02 &middot; Technical Architecture Teardown</span>
+      </div>
+      <div class="pill-group">
+        <span class="pill pill-warn">Staging Lab Reference &middot; Fictional Storefront</span>
+        <span class="pill pill-pass">9 / 9 Tests Pass</span>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1>GTM Consent Mode v2, GA4 / Meta CAPI &amp; Core Web Vitals Teardown</h1>
+      <p class="subtitle">
+        Reproducible consent-gating code, 5-state privacy verification, conversion deduplication, JSON-LD schema, and lab script waterfall diagnostics built on <strong>Hearthstone Goods</strong> (<span style="font-family:'JetBrains Mono',monospace;font-size:19px;">hearthstonegoods.example</span>).
+      </p>
+    </div>
+
+    <div class="main-grid">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Pre-Consent Tag Leaks</div>
+          <div class="kpi-val val-pass">0 Leaks</div>
+          <div class="kpi-desc">Blocks pre-consent analytics and ads tags or tracking cookies across No Choice, Reject (<span style="font-family:'JetBrains Mono',monospace;">C0001</span>), and GPC.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Same-Page Withdrawal</div>
+          <div class="kpi-val val-pass">Instant</div>
+          <div class="kpi-desc">Sets <span style="font-family:'JetBrains Mono',monospace;">ga-disable-*</span>, calls <span style="font-family:'JetBrains Mono',monospace;">fbq('consent','revoke')</span>, purges <span style="font-family:'JetBrains Mono',monospace;">_ga*</span>/<span style="font-family:'JetBrains Mono',monospace;">_fbp</span>, halts SPA.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Revenue Deduplication</div>
+          <div class="kpi-val val-accent">GA4 + CAPI</div>
+          <div class="kpi-desc">GA4 deduplicates on <span style="font-family:'JetBrains Mono',monospace;">transaction_id</span>; Meta Pixel + SHA-256 CAPI stub deduplicate on <span style="font-family:'JetBrains Mono',monospace;">event_id</span>.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Simulated Lab LCP Delta</div>
+          <div class="kpi-val val-slate">-1,920 ms</div>
+          <div class="kpi-desc">Staging Moto G4 / 4G lab profile: 3,840 ms &rarr; 1,920 ms (lab benchmark; no field guarantee).</div>
+        </div>
+      </div>
+
+      <div class="right-stack">
+        <div class="panel">
+          <div class="panel-head">
+            <span>Execution Flow &middot; Strict Basic Consent Mode v2</span>
+            <span style="color:#1D4ED8;">GTM-HSG4LAB</span>
+          </div>
+          <div class="arch-body">
+            <svg viewBox="0 0 632 214" width="632" height="214" role="img" aria-label="Consent Gate Execution Architecture">
+              <defs>
+                <marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0 1 L10 5 L0 9 z" fill="#475569"/>
+                </marker>
+                <marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0 1 L10 5 L0 9 z" fill="#047857"/>
+                </marker>
+                <marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0 1 L10 5 L0 9 z" fill="#B91C1C"/>
+                </marker>
+              </defs>
+
+              <rect x="4" y="42" width="184" height="128" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+              <text x="18" y="68" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">1. &lt;HEAD&gt; GUARD</text>
+              <text x="18" y="94" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0F172A">consent-gate.js</text>
+              <text x="18" y="116" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">default: all denied</text>
+              <text x="18" y="134" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">wait_for_update: 500</text>
+              <text x="18" y="152" font-family="JetBrains Mono, monospace" font-size="11" fill="#B45309">GPC strict override</text>
+
+              <line x1="188" y1="106" x2="220" y2="106" stroke="#475569" stroke-width="1.8" marker-end="url(#m1)"/>
+
+              <rect x="226" y="42" width="154" height="128" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+              <text x="240" y="68" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#334155">2. CMP BRIDGE</text>
+              <text x="240" y="94" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0F172A">OneTrust Gate</text>
+              <text x="240" y="116" font-family="JetBrains Mono, monospace" font-size="11" fill="#1D4ED8">hs_consent_updated</text>
+              <text x="240" y="134" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">C0002 / C0004</text>
+              <text x="240" y="152" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">SPA Route Hook</text>
+
+              <!-- Denied path -->
+              <path d="M380 80 L402 80 L402 44 L424 44" fill="none" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#m3)"/>
+              <rect x="430" y="10" width="198" height="72" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.6"/>
+              <text x="444" y="34" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#B91C1C">DENIED / GPC / REVOKE</text>
+              <text x="444" y="54" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">0 GTM Load &middot; Purge _ga/_fbp</text>
+              <text x="444" y="71" font-family="JetBrains Mono, monospace" font-size="10.2" fill="#7F1D1D">fbq revoke &middot; ga-disable=true</text>
+
+              <!-- Granted path -->
+              <path d="M380 132 L402 132 L402 152 L424 152" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#m2)"/>
+              <rect x="430" y="102" width="198" height="102" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.6"/>
+              <text x="444" y="126" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#047857">OPT-IN VERIFIED</text>
+              <text x="444" y="148" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Lazy-Load GTM-HSG4LAB</text>
+              <text x="444" y="168" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#065F46">GA4 + Ads Linker (gclidw)</text>
+              <text x="444" y="186" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#065F46">Meta Base + CAPI event_id</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="panel" style="flex:1;">
+          <div class="panel-head">
+            <span>$ node tests/verify-consent-and-schema.mjs</span>
+            <span style="color:#047857;">EXIT 0</span>
+          </div>
+          <div class="term-body">
+            <div><span class="t-pass">[PASS]</span> States 1&ndash;2 &mdash; No Choice / Reject: 0 analytics/ads tags</div>
+            <div><span class="t-pass">[PASS]</span> State 3 &mdash; Accept: hs_consent_updated, GTM once, purchase</div>
+            <div><span class="t-pass">[PASS]</span> State 4 &mdash; Withdraw: fbq revoke, cookie purge, SPA halt</div>
+            <div><span class="t-pass">[PASS]</span> State 5 &mdash; GPC Override: blocks C0002/C0004, 0 tags</div>
+            <div><span class="t-pass">[PASS]</span> GTM v2 Template: Ads Linker, numeric ID, Meta Base</div>
+            <div><span class="t-pass">[PASS]</span> Meta CAPI Stub (SHA-256) + JSON-LD @graph</div>
+            <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #CBD5E1;" class="t-bold">Total: 9 | Passed: 9 | Failed: 0 &nbsp;<span class="t-dim">(Simulated Node VM, zero deps)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="author">
+        <strong>Alexander Colombo</strong> &middot; Full-Stack &amp; Analytics Engineer &middot; New York
+      </div>
+      <div class="tags">
+        <span class="tag">Google Tag Manager</span>
+        <span class="tag">GA4 + Meta CAPI</span>
+        <span class="tag">Consent Mode v2</span>
+        <span class="tag">Technical SEO / GEO</span>
+        <span class="tag">CWV Diagnostics</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

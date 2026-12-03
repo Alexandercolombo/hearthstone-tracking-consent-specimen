@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Slide 3 — Lab CWV Waterfall, CAPI Deduplication &amp; SEO/GEO Schema (1600x1200)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1600px;
+      height: 1200px;
+      overflow: hidden;
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      width: 1600px;
+      height: 1200px;
+      padding: 64px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+    }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pill-warn { background: #FFFBEB; color: #B45309; border: 1.5px solid #FDE68A; }
+    .pill-pass { background: #ECFDF5; color: #047857; border: 1.5px solid #A7F3D0; }
+
+    .header-block {
+      margin-top: 18px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0F172A;
+      margin-bottom: 6px;
+    }
+    .sub {
+      font-size: 17px;
+      color: #475569;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .b-pass { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .b-block { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .b-accent { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+
+    .wf-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 10px 14px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-k {
+      display: block;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #64748B;
+    }
+    .stat-v {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .wf-row { margin-bottom: 10px; }
+    .wf-row:last-of-type { margin-bottom: 0; }
+    .wf-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .wf-label span:last-child {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12.5px;
+      color: #64748B;
+    }
+    .track {
+      height: 16px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bar { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+    .bar-slate { background: #64748B; }
+    .bar-red { background: #DC2626; }
+    .bar-amber { background: #D97706; }
+    .bar-green { background: #059669; }
+    .bar-blue { background: #2563EB; }
+
+    .lab-note {
+      margin-top: 12px;
+      padding: 10px 16px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #78350F;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .lab-note strong {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .mini-table th {
+      text-align: left;
+      padding: 9px 10px;
+      background: #F1F5F9;
+      border-bottom: 1.5px solid #CBD5E1;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: #475569;
+    }
+    .mini-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      color: #334155;
+      vertical-align: top;
+    }
+    .mini-table tr:last-child td { border-bottom: none; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; }
+    .ink { color: #0F172A; font-weight: 700; }
+
+    .footer {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 2px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15.5px;
+      color: #475569;
+    }
+    .footer strong { color: #0F172A; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top-bar">
+      <div class="eyebrow">Slide 03 / 03 &middot; Lab CWV Waterfall, CAPI Deduplication &amp; SEO / GEO Schema</div>
+      <div style="display:flex;gap:12px;">
+        <span class="pill pill-warn">Staging Lab Benchmark &middot; Slow 4G Profile</span>
+        <span class="pill pill-pass">Schema + GTM Verified</span>
+      </div>
+    </div>
+
+    <div class="header-block">
+      <h1>Faster Initial LCP, Deduped Revenue &amp; Linked JSON-LD Graph</h1>
+      <p class="sub">Gating third-party marketing scripts post-opt-in clears the critical rendering path while keeping GA4, Google Ads, Meta CAPI, and structured data auditable.</p>
+    </div>
+
+    <!-- Top Row: Before vs After CWV Waterfall -->
+    <div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-top">
+            <span class="card-title">Before Refactor &mdash; Eager Marketing Stack</span>
+            <span class="badge b-block">Lab LCP: 3,840 ms</span>
+          </div>
+          <div class="wf-stats">
+            <div><span class="stat-k">Lab LCP</span><span class="stat-v" style="color:#B91C1C;">3,840 ms</span></div>
+            <div><span class="stat-k">Lab TBT</span><span class="stat-v" style="color:#B91C1C;">480 ms</span></div>
+            <div><span class="stat-k">Lab CLS</span><span class="stat-v" style="color:#B45309;">0.14</span></div>
+          </div>
+          <div class="wf-row">
+            <div class="wf-label"><span>HTML Document (PDP)</span><span>0&ndash;320 ms</span></div>
+            <div class="track"><div class="bar bar-slate" style="left:0%;width:8%;"></div></div>
+          </div>
+          <div class="wf-row">
+            <div class="wf-label"><span>Sync OneTrust SDK + Blocking CSS</span><span>320&ndash;1,140 ms</span></div>
+            <div class="track"><div class="bar bar-red" style="left:8%;width:20.5%;"></div></div>
+          </div>
+          <div class="wf-row">
+            <div class="wf-label"><span>Eager gtm.js + gtag/js + fbevents.js</span><span>1,140&ndash;2,610 ms</span></div>
+            <div class="track"><div class="bar bar-red" style="left:28.5%;width:36.75%;"></div></div>
+          </div>
+          <div class="wf-row">
+            <div class="wf-label"><span>Unpreloaded Hero WebP (Late Discovery)</span><span>2,610&ndash;3,840 ms</span></div>
+            <div class="track"><div class="bar bar-amber" style="left:65.25%;width:30.75%;"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="card-title">After Refactor &mdash; Strict Gate + Preloaded LCP</span>
+            <span class="badge b-pass">Lab LCP: 1,920 ms</span>
+          </div>
+          <div class="wf-stats">
+            <div><span class="stat-k">Lab LCP</span><span class="stat-v" style="color:#047857;">1,920 ms</span></div>
+            <div><span class="stat-k">Lab TBT</span><span class="stat-v" style="color:#047857;">90 ms</span></div>
+            <div><span class="stat-k">Lab CLS</span><span class="stat-v" style="color:#047857;">0.01</span></div>
+          </div>
+          <div class="wf-row">
+            <div class="wf-label"><span>HTML + Inline consent-gate.js (1.8 KB gz)</span><span>0&ndash;335 ms</span></div>
+            <div class="track"><div class="bar bar-slate" style="left:0%;width:8.4%;"></div></div>
+          </div>
+          <div class="wf-row">
+            <div class="wf-label"><span>Critical CSS + Preloaded Hero WebP (fetchpriority=high)</span><span>335&ndash;1,920 ms</span></div>
+            <div class="track"><div class="bar bar-green" style="left:8.4%;width:39.6%;"></div></div>
+          </div>
+          <div class="wf-row">
+            <div class="wf-label"><span>Deferred OneTrust Banner (Non-Blocking)</span><span>980&ndash;1,480 ms</span></div>
+            <div class="track"><div class="bar bar-blue" style="left:24.5%;width:12.5%;"></div></div>
+          </div>
+          <div class="wf-row">
+            <div class="wf-label"><span>gtm.js / gtag/js / fbevents.js (Post-Opt-In Only)</span><span>0 ms initial load</span></div>
+            <div class="track"><div class="bar bar-green" style="left:0%;width:1.4%;opacity:0.45;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-note">
+        <strong>Lab Note:</strong>
+        <span>Simulated Moto G4 / Slow 4G staging benchmark on Hearthstone Goods &mdash; measured lab improvements only; real-user CrUX field scores depend on traffic hardware &amp; origin TTFB and are never guaranteed as fixed numbers.</span>
+      </div>
+    </div>
+
+    <!-- Bottom Row: CAPI Dedup + JSON-LD Schema -->
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">GA4, Google Ads &amp; Meta CAPI Purchase Dedup</span>
+          <span class="badge b-accent">consentSettings: NEEDED</span>
+        </div>
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Platform &amp; Tag</th>
+              <th>Required Consent</th>
+              <th>Dedup Key(s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="ink">GA4 Purchase</span><br/><span class="mono">tagId 304 &middot; G-HSG4LAB001</span></td>
+              <td class="mono">analytics_storage<br/>(OneTrust C0002)</td>
+              <td class="mono">Dedupes on:<br/>transaction_id</td>
+            </tr>
+            <tr>
+              <td><span class="ink">Google Ads + Linker</span><br/><span class="mono">tagId 305/307 &middot; ID 1109988776</span></td>
+              <td class="mono">ad_storage,<br/>ad_user_data (C0004)</td>
+              <td class="mono">orderId:<br/>HSG-ORD-9041</td>
+            </tr>
+            <tr>
+              <td><span class="ink">Meta Base + CAPI</span><br/><span class="mono">tagId 308/306 &middot; SHA-256 Stub</span></td>
+              <td class="mono">ad_storage, user_data,<br/>personalization (C0004)</td>
+              <td class="mono">eventID === event_id<br/>evt_hsg_20261203_hsgord9041</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Validated JSON-LD @graph (Entity Context)</span>
+          <span class="badge b-pass">5 / 5 Nodes Valid</span>
+        </div>
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Entity Node</th>
+              <th>Verified Fields &amp; @id Cross-Links</th>
+              <th>Check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ink">Organization</td>
+              <td class="mono">#organization &middot; logo, contactPoint, underscore sameAs</td>
+              <td><span class="badge b-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td class="ink">WebSite</td>
+              <td class="mono">#website &middot; publisher &rarr; #organization, SearchAction</td>
+              <td><span class="badge b-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td class="ink">Product + Offer</td>
+              <td class="mono">sku, $168 USD, InStock, shipping + 30d return (policy-clean)</td>
+              <td><span class="badge b-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td class="ink">FAQPage + Trail</td>
+              <td class="mono">4 spec Q&amp;As (entity context) + 3-step BreadcrumbList</td>
+              <td><span class="badge b-pass">PASS</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div><strong>Alexander Colombo</strong> &middot; Full-Stack &amp; Analytics Engineer &middot; New York</div>
+      <div class="mono">Staging Lab Reference Specimen &middot; Hearthstone Goods (hearthstonegoods.example)</div>
+    </div>
+  </div>
+</body>
+</html>

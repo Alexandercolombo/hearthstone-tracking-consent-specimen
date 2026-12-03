@@ -1,0 +1,191 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://hearthstonegoods.example/#organization",
+      "name": "Hearthstone Goods",
+      "url": "https://hearthstonegoods.example/",
+      "description": "Fictional DTC kitchen and hand-glazed stoneware reference storefront created for technical SEO, structured data, and analytics architecture benchmarking.",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://hearthstonegoods.example/#logo",
+        "url": "https://hearthstonegoods.example/assets/brand/hearthstone-mark.png",
+        "width": 512,
+        "height": 512
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@hearthstonegoods.example",
+        "areaServed": "US",
+        "availableLanguage": [
+          "English"
+        ]
+      },
+      "sameAs": [
+        "https://instagram.com/hearthstonegoods_example",
+        "https://pinterest.com/hearthstonegoods_example"
+      ],
+      "knowsAbout": [
+        "Vitrified stoneware cookware",
+        "Oven-safe Dutch ovens",
+        "Lead-free ceramic glazes",
+        "Thermal shock care for clay vessels"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hearthstonegoods.example/#website",
+      "url": "https://hearthstonegoods.example/",
+      "name": "Hearthstone Goods",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://hearthstonegoods.example/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://hearthstonegoods.example/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://hearthstonegoods.example/products/kiln-stoneware-dutch-oven#product",
+      "name": "Kiln-Fired Stoneware Dutch Oven (4.5 Qt)",
+      "description": "High-fire vitrified stoneware Dutch oven rated to 500°F with lead-free satin ash glaze, wide ergonomic side handles, and moisture-sealing domed lid for slow braising and sourdough baking.",
+      "sku": "HSG-DO-45-ASH",
+      "category": "Home & Kitchen > Cookware > Dutch Ovens",
+      "material": "Vitrified stoneware with lead-free mineral glaze",
+      "color": "Satin Ash",
+      "image": [
+        "https://hearthstonegoods.example/images/products/kiln-dutch-oven-45qt-hero.webp",
+        "https://hearthstonegoods.example/images/products/kiln-dutch-oven-45qt-profile.webp"
+      ],
+      "weight": {
+        "@type": "QuantitativeValue",
+        "value": 8.4,
+        "unitCode": "LBR"
+      },
+      "brand": {
+        "@id": "https://hearthstonegoods.example/#organization"
+      },
+      "manufacturer": {
+        "@id": "https://hearthstonegoods.example/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "@id": "https://hearthstonegoods.example/products/kiln-stoneware-dutch-oven#offer",
+        "url": "https://hearthstonegoods.example/products/kiln-stoneware-dutch-oven",
+        "priceCurrency": "USD",
+        "price": "168.00",
+        "priceValidUntil": "2027-12-31",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {
+          "@id": "https://hearthstonegoods.example/#organization"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "US"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 2,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 3,
+              "maxValue": 5,
+              "unitCode": "DAY"
+            }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hearthstonegoods.example/products/kiln-stoneware-dutch-oven#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What maximum oven temperature is the 4.5 Qt Kiln-Fired Stoneware Dutch Oven rated for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The vessel and domed lid are kiln-fired at 2,200°F and rated for home ovens up to 500°F (260°C), including preheating for boule and batard sourdough loaves."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can this stoneware Dutch oven be used on gas, electric, or induction stovetops?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is engineered for oven, broiler-free baking, and table service. Direct stovetop burners and induction coils are not supported because concentrated bottom heat can cause thermal shock."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Satin Ash ceramic glaze tested for lead and cadmium?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every production glaze batch undergoes third-party FDA and California Prop 65 leach testing and is certified lead-free and cadmium-free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Dutch oven dishwasher safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, the vitrified body and glaze are dishwasher safe, though hand washing with warm soapy water preserves the matte exterior finish over years of use."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://hearthstonegoods.example/products/kiln-stoneware-dutch-oven#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hearthstonegoods.example/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Stoneware Cookware",
+          "item": "https://hearthstonegoods.example/collections/stoneware-cookware"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kiln-Fired Stoneware Dutch Oven (4.5 Qt)",
+          "item": "https://hearthstonegoods.example/products/kiln-stoneware-dutch-oven"
+        }
+      ]
+    }
+  ]
+}

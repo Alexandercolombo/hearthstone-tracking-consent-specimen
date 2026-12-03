@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Slide 2 — 5-State Privacy &amp; HAR Verification Matrix (1600x1200)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1600px;
+      height: 1200px;
+      overflow: hidden;
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      width: 1600px;
+      height: 1200px;
+      padding: 64px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+    }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pill-pass { background: #ECFDF5; color: #047857; border: 1.5px solid #A7F3D0; }
+    .pill-warn { background: #FFFBEB; color: #B45309; border: 1.5px solid #FDE68A; }
+
+    .header-block {
+      margin-top: 22px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: 40px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+    .sub {
+      font-size: 18px;
+      color: #475569;
+    }
+
+    .matrix-panel {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    thead th {
+      background: #F1F5F9;
+      padding: 13px 16px;
+      text-align: left;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      border-bottom: 1.5px solid #CBD5E1;
+    }
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 15px;
+      color: #334155;
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13.5px; }
+    .strong { font-weight: 700; color: #0F172A; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .b-pass { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .b-block { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .b-warn { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+
+    .code-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 22px;
+    }
+    .code-card {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .code-head {
+      background: #F1F5F9;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .code-head span:last-child { color: #64748B; font-weight: 500; }
+    pre {
+      padding: 16px 18px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13px;
+      line-height: 1.58;
+      color: #0F172A;
+      background: #FFFFFF;
+    }
+    .k { color: #1D4ED8; font-weight: 600; }
+    .s { color: #047857; }
+    .c { color: #64748B; font-style: italic; }
+    .ln { color: #94A3B8; margin-right: 10px; }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 2px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15.5px;
+      color: #475569;
+    }
+    .footer strong { color: #0F172A; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top-bar">
+      <div class="eyebrow">Slide 02 / 03 &middot; 5-State Privacy &amp; HAR Verification Matrix</div>
+      <div style="display:flex;gap:12px;">
+        <span class="pill pill-warn">Hearthstone Goods &middot; Staging Lab Specimen</span>
+        <span class="pill pill-pass">5 / 5 States Verified</span>
+      </div>
+    </div>
+
+    <div class="header-block">
+      <h1>Blocks Pre-Consent Tags &amp; Enforces Same-Page Revocation</h1>
+      <p class="sub">Every privacy state is verified against <span class="mono">reference-code/consent-gate.js</span> using simulated browser globals in a Node VM.</p>
+    </div>
+
+    <div class="matrix-panel">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:200px;">Privacy State</th>
+            <th style="width:255px;">Signal / OneTrust Input</th>
+            <th style="width:240px;">Consent Mode v2 State</th>
+            <th style="width:165px;">Analytics / Ads</th>
+            <th style="width:240px;">Cookies &amp; ga-disable</th>
+            <th style="width:220px;">SPA / Event Gate</th>
+            <th style="width:110px;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="strong">1. No Choice</span><br/><span class="mono" style="color:#64748B;">Initial &lt;head&gt; boot</span></td>
+            <td class="mono">Default before CMP choice<br/>wait_for_update: 500</td>
+            <td class="mono" style="color:#B91C1C;">All 4 signals: denied<br/>ads_data_redaction: true</td>
+            <td class="mono"><span class="strong">0 fired</span><br/>gtm.js unloaded</td>
+            <td class="mono">0 tracking cookies<br/><span class="badge b-block">ga-disable: true</span></td>
+            <td><span class="mono">trackPageView</span> blocked</td>
+            <td><span class="badge b-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><span class="strong">2. Reject</span><br/><span class="mono" style="color:#64748B;">Essential only</span></td>
+            <td class="mono">OnetrustActiveGroups:<br/>',C0001,' &rarr; hs_consent_updated</td>
+            <td class="mono" style="color:#B91C1C;">All 4 signals: denied</td>
+            <td class="mono"><span class="strong">0 fired</span><br/>gtm.js unloaded</td>
+            <td class="mono">0 tracking cookies<br/><span class="badge b-block">ga-disable: true</span></td>
+            <td><span class="mono">add_to_cart</span> &amp; SPA blocked</td>
+            <td><span class="badge b-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><span class="strong">3. Accept</span><br/><span class="mono" style="color:#64748B;">Full opt-in</span></td>
+            <td class="mono">OnetrustActiveGroups:<br/>',C0001,C0002,C0004,'</td>
+            <td class="mono" style="color:#047857;">All 4 signals: granted<br/>hs_consent_updated</td>
+            <td class="mono"><span class="strong">1 GTM load</span><br/>GTM-HSG4LAB</td>
+            <td class="mono">Allowed post-opt-in<br/><span class="badge b-pass">ga-disable: false</span></td>
+            <td>SPA &amp; keyed <span class="mono">purchase</span> fire</td>
+            <td><span class="badge b-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><span class="strong">4. Withdraw</span><br/><span class="mono" style="color:#64748B;">Same page (no reload)</span></td>
+            <td class="mono">From Accept &rarr; ',C0001,'<br/>OneTrustGroupsUpdated</td>
+            <td class="mono" style="color:#B91C1C;">consent update: denied<br/>fbq('consent','revoke')</td>
+            <td class="mono"><span class="strong">0 new hits</span><br/>Dispatch halted</td>
+            <td class="mono">Purged: _ga, _ga_*, _fbp (kept OptanonConsent)<br/><span class="badge b-block">ga-disable: true</span></td>
+            <td><span class="mono">pushState</span> &amp; manual PV halted</td>
+            <td><span class="badge b-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><span class="strong">5. GPC Enabled</span><br/><span class="mono" style="color:#64748B;">Strict opt-out</span></td>
+            <td class="mono">navigator.globalPrivacy<br/>Control === true</td>
+            <td class="mono" style="color:#B45309;">Overrides C0002/C0004<br/>Locks all 4: denied</td>
+            <td class="mono"><span class="strong">0 fired</span><br/>gtmLoaded: false</td>
+            <td class="mono">Stale _ga / _fbp purged<br/><span class="badge b-block">ga-disable: true</span></td>
+            <td>Marketing &amp; SPA blocked</td>
+            <td><span class="badge b-pass">PASS</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-row">
+      <div class="code-card">
+        <div class="code-head">
+          <span>reference-code/consent-gate.js</span>
+          <span>lines 390&ndash;412 &middot; Default-Denied Boot + GPC</span>
+        </div>
+        <pre><span class="ln">390</span>gtag(<span class="s">'consent'</span>, <span class="s">'default'</span>, {
+<span class="ln">391</span>  analytics_storage: <span class="s">'denied'</span>, ad_storage: <span class="s">'denied'</span>,
+<span class="ln">393</span>  ad_user_data: <span class="s">'denied'</span>,      ad_personalization: <span class="s">'denied'</span>,
+<span class="ln">397</span>  wait_for_update: <span class="k">500</span>
+<span class="ln">398</span>});
+<span class="ln">401</span>gtag(<span class="s">'set'</span>, <span class="s">'ads_data_redaction'</span>, <span class="k">true</span>);
+<span class="ln">405</span>setGaDisableFlags(<span class="k">true</span>);
+<span class="ln">408</span><span class="k">if</span> (state.gpcEnabled) { purgeTrackingCookies(); syncMetaConsent(<span class="k">false</span>); }</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-head">
+          <span>reference-code/consent-gate.js</span>
+          <span>lines 228&ndash;261 &middot; Same-Page Revoke &amp; Lazy GTM</span>
+        </div>
+        <pre><span class="ln">228</span>gtag(<span class="s">'consent'</span>, <span class="s">'update'</span>, nextConsent);
+<span class="ln">235</span>setGaDisableFlags(nextConsent.analytics_storage === <span class="s">'denied'</span>);
+<span class="ln">236</span>syncMetaConsent(nextConsent.ad_storage === <span class="s">'granted'</span>); <span class="c">// fbq revoke</span>
+<span class="ln">238</span><span class="k">if</span> (anyRevoked || (analytics === <span class="s">'denied'</span> &amp;&amp; ads === <span class="s">'denied'</span>)) {
+<span class="ln">239</span>  <span class="k">var</span> purged = purgeTrackingCookies(); <span class="c">// keeps OptanonConsent</span>
+<span class="ln">248</span>}
+<span class="ln">254</span><span class="k">if</span> (anyNonEssentialGranted &amp;&amp; !state.gpcEnabled) loadGtmContainer();
+<span class="ln">260</span>global.dataLayer.push({ event: <span class="s">'hs_consent_updated'</span>, ... });</pre>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div><strong>Alexander Colombo</strong> &middot; Full-Stack &amp; Analytics Engineer &middot; New York</div>
+      <div class="mono">Run locally: node tests/verify-consent-and-schema.mjs (9/9 PASS)</div>
+    </div>
+  </div>
+</body>
+</html>
